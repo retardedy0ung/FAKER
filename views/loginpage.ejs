@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login-page</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body> <% if(err){%>
+     <div style="background-color: red;color: black; font-family:fantasy, Times, serif; text-align: center;font-size: xx-large;"><%=err%></div>
+  
+    <%}%>
+<div class="loginmain">  
+    <form  method="post" action="/manager/login">
+        <div class="formmainlogin">
+        <div class="managerformlogin">   <h4 style="background-color: rgb(194, 180, 182); color:  rgb(208, 208, 208);">login to your account </h4>
+        <div><input class="in" style="border: 1px solid transparent;" type="text" name="managername" placeholder="enter name"></div>
+        <div>  <input class="in" style="border: 1px solid transparent;" type="text" name="email" placeholder="enter email"></div>
+        <div>   <input class="in" style="border: 1px solid transparent;" type="text" name="password" placeholder="ente password"></div>
+        <div style="border-radius: 20px ;"><button class="in" style=" padding: 15px; outline: none;border: 1px solid transparent;border-radius: 15px;">submit</button></div>
+        
+        
+    </div></div></form></div>
+  
+   
+</body>
+</html>

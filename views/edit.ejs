@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>to edit for:<%=user.email %></h1>
+    <form method="post" action="http://localhost:8000/user/<%=user.id%>?_method=PATCH">
+    <input type="text" name="username" placeholder="<%=user.username %>"></input>
+    <input type="password" name="password">
+    <button>edit</button>
+   <% if(errr) {%>
+    <h1><%=errr%></h1>
+    <%}%>
+   </form>
+   
+</body>
+</html>

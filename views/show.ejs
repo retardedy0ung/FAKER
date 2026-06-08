@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <title>ALL STUDENTS DATA :</title>
+</head>
+<body>
+    <div class="heading" ><div> <%if(managerdata){%>
+    <div class="manager">
+        <div style="background-color: blue; width: 100px;height:100px;border-radius: 50%;">
+            
+        </div>
+        <t></t> <t></t><%= managerdata.managername%><br>
+           <%=managerdata.email %>
+    </div><%}%></div>
+    <div>
+        <form method="post" action="http://localhost:8000/search"><input class="searchbar" name="name" type="text" class="searchbar" placeholder="enter name to search.....">
+</form>
+</div>
+</div>
+    
+   
+<br>
+
+
+    <h1>ALL STUDENTS DATA :</h1>
+    <form><button style="border: none;"><a  style="text-decoration: none;color: black; font-weight: 800;" href="http://localhost:8000/user/add">add person here</a></button></form>
+    <hr>  <%let count=1;%>
+    <table>
+        <thead>
+            <tr ><th style="border-bottom: 2px solid transparent;border-right:2px solid black ;" >nos.</th>
+                <th style="border-bottom: 2px solid transparent;border-right:2px solid black ;" >id</th>
+                <th style="border-bottom: 2px solid transparent;border-right:2px solid black ;" >name</th> 
+                <th style="border-bottom: 2px solid transparent;border-right:2px solid black ;">email</th>
+                <th style="border-bottom: 2px solid transparent;border-right:2px solid black ;" colspan="2"></th>
+            </tr>
+        </thead>
+        <tbody>
+         
+           <%for( let i of result){%>
+    <tr>
+        <td> <%=count++%></td>
+        <td><%=i.id %></td>
+        <td><%= i.username%></td>
+        <td><%=i.email %></td>
+        
+  
+        <td><form><button><a style="color: black; text-decoration: none;" href="/user/<%=i.id%>/edit">edit</a></button></form></td>
+        <td><form method="post" action="/user/<%=i.id%>/delete?_method=DELETE"><button onclick="return confirm('sure u wanna delete?')">delete</button></form></td>
+    </tr>
+<%}%>
+        </tbody>
+    </table>
+    <hr>
+   <h1>total number of students:<%=result.length%></h1> 
+    
+</body>
+</body>
+
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>searching</title>
+</head>
+<body>
+    <table>
+        <thead>
+            <tr >
+                <th style="border-bottom: 2px solid black;border-right:2px solid black ;" >id</th>
+                <th style="border-bottom: 2px solid black;border-right:2px solid black ;" >name</th> 
+                <th style="border-bottom: 2px solid black;border-right:2px solid black ;">email</th>
+                <th colspan="2"></th>
+            </tr>
+        </thead>
+        <tbody>
+           
+           <%for( let i of search){%>
+    <tr>
+        <td style="padding: 2%;"><%=i.id %></td>
+        <td style="padding: 20px;"><%= i.username%></td>
+        <td style="padding: 20px;"><%=i.email %></td>
+  
+        <td style="padding: 10px;"><form><button><a style="color: black; text-decoration: none;" href="/user/<%=i.id%>/edit">edit</a></button></form></td>
+        <td style="padding: 10px;"><form method="post" action="/user/<%=i.id%>/delete?_method=DELETE"><button onclick="return confirm('sure u wanna delete?')">delete</button></form></td>
+    </tr>
+<%}%>
+        </tbody>
+    </table>
+    
+
+    
+</body>
+</html>
